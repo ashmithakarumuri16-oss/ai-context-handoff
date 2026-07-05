@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Context Handoff</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🔁 AI Context Handoff</h1>
+    <p class="subtitle">Turn this conversation into a file you can hand to another AI.</p>
+
+    <div id="apiKeySection">
+      <label for="apiKey">Groq API Key</label>
+      <input type="password" id="apiKey" placeholder="gsk_..." />
+      <button id="saveKeyBtn">Save Key</button>
+      <p class="hint">Free, no billing card needed. Get one at console.groq.com/keys</p>
+    </div>
+
+    <hr />
+
+    <button id="autoBtn" class="primary">⚡ Extract + Summarize + Download (one click)</button>
+
+    <hr />
+
+    <p class="hint">Or do it manually, step by step:</p>
+
+    <button id="extractBtn" class="secondary">1. Extract this conversation</button>
+
+    <label for="conversationText">Extracted / pasted conversation (editable)</label>
+    <textarea id="conversationText" rows="6" placeholder="Click 'Extract' above, or paste your conversation here manually..."></textarea>
+
+    <button id="generateBtn" class="primary">2. Generate handoff file</button>
+
+    <div id="status"></div>
+
+    <label for="resultText">Handoff summary</label>
+    <textarea id="resultText" rows="8" placeholder="Your generated summary will appear here..."></textarea>
+
+    <button id="downloadBtn" class="secondary" disabled>3. Download as .md file</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "AI Context Handoff",
+  "version": "1.0",
+  "description": "Turn any Claude conversation into a portable context file you can hand off to another AI.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "downloads"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://api.groq.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
